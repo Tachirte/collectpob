@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { Home, Users, Truck, MapPin, BarChart3, Settings, Bell, Calendar, FileText, LogOut, ChevronLeft, ChevronRight, Trash2, UserCircle, AlertTriangle } from 'lucide-react';
 import DashboardPoubelles from './DashboardPoubelles'; // Vérifiez ce chemin
+import DashCamions from './DashCamions';
+import DashboardPlanning from './DashboardPlanning';
+import DashboardInterventions from './DashboardInterventions';
+import DashboardAlertes from './DashboardAlertes';
 
 const AdminDash = () => {
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -10,12 +14,12 @@ const AdminDash = () => {
     const menuItems = [
         { icon: Home, label: 'Tableau de bord', id: 'dashboard' },
         { icon: Trash2, label: 'Gérer Poubelles', id: 'poubelles' }, // ✅ Cet item doit être présent
-        { icon: Users, label: 'Gestion Utilisateurs', id: 'users' },
-        { icon: Truck, label: 'Flotte de Véhicules', id: 'vehicles' },
-        { icon: MapPin, label: 'Zones de Collecte', id: 'zones' },
-        { icon: BarChart3, label: 'Statistiques', id: 'stats' },
+        { icon: Users, label: 'Gérer Utilisateurs', id: 'users' },
+        { icon: Truck, label: 'Gérer Véhicules', id: 'vehicles' },
         { icon: Calendar, label: 'Planning', id: 'schedule' },
+         { icon: MapPin, label: 'intervention ', id: 'zones' },
         { icon: Bell, label: 'Alertes', id: 'alerts', badge: 3 },
+        { icon: BarChart3, label: 'Statistiques', id: 'stats' },
         { icon: FileText, label: 'Rapports', id: 'reports' },
         { icon: Settings, label: 'Paramètres', id: 'settings' },
     ];
@@ -23,7 +27,15 @@ const AdminDash = () => {
     const renderContent = () => {
         switch (activeItem) {
             case 'poubelles':
-                return <DashboardPoubelles />; // ✅ Ceci doit être appelé
+                return <DashboardPoubelles />;
+                  case 'vehicles': 
+                return <DashCamions/>;
+                 case 'schedule': 
+                return <DashboardPlanning/>;
+                case 'zones': 
+                return <DashboardInterventions/>;
+                 case 'alerts': 
+                return <DashboardAlertes/>;
             case 'dashboard':
             default:
                 return (
