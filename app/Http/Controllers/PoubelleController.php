@@ -115,4 +115,56 @@ class PoubelleController extends Controller
             ]
         ]);
     }
+      public function show($id): JsonResponse
+    {
+        try {
+            $poubelle = Poubelle::find($id);
+            
+            if (!$poubelle) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Poubelle non trouvée'
+                ], 404);
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $poubelle
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Erreur lors de la récupération de la poubelle',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Récupérer plusieurs poubelles par leurs IDs
+     */
+    public function getMultiple(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'ids' => 'required|array',
+                'ids.*' => 'integer|exists:poubelles,IDP'
+            ]);
+
+            $poubelles = Poubelle::whereIn('IDP', $request->ids)->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $poubelles
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Erreur lors de la récupération des poubelles',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }
