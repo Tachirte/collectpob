@@ -33,71 +33,50 @@ export default function Login() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
-
-    setIsLoading(true);
-    setErrors({});
-
-    try {
-      // 1. Récupérer le cookie CSRF
-      await axiosClient.get('/sanctum/csrf-cookie');
-      
-      // 2. Faire le login
-      const response = await axiosClient.post('/login', {
-        email,
-        password,
-      }, {
-        withCredentials: true,
-      });
-
-      console.log('Response:', response);
-
-      // Vérifier le statut de la réponse
-      if (response.status === 200 || response.status === 204 || response.status === 302) {
-          if (email.endsWith('@admin.com')) {
-    navigate('/admin/dashboard');
-  } 
-  else if (email.endsWith('@chauffeur.com')) {
-    navigate('/chauffeur/dashboard');
-  } 
-  else if (email.endsWith('@technician.com')) {
-    navigate('/technician/dashboard');
-  } 
-  else {
-    // par défaut, si un domaine ne correspond pas
-    navigate('/');
+  e.preventDefault();
+  
+  if (!validateForm()) {
+    return;
   }
-      } else {
-        setErrors({ submit: 'Login failed. Please try again.' });
-      }
 
-    } catch (error) {
-      console.error('Login error:', error);
-      
-      if (error.response) {
-        // Le serveur a répondu avec un statut d'erreur
-        if (error.response.status === 422) {
-          setErrors({ submit: 'Invalid credentials.' });
-        } else if (error.response.status === 401) {
-          setErrors({ submit: 'Unauthorized. Please check your credentials.' });
-        } else {
-          setErrors({ submit: `Login failed: ${error.response.status}` });
-        }
-      } else if (error.request) {
-        // La requête a été faite mais aucune réponse n'a été reçue
-        setErrors({ submit: 'Network error. Please check your connection.' });
-      } else {
-        // Quelque chose s'est mal passé lors de la configuration de la requête
-        setErrors({ submit: 'An unexpected error occurred.' });
-      }
-    } finally {
-      setIsLoading(false);
+  setIsLoading(true);
+  setErrors({});
+
+  try {
+    // 1. Récupérer le cookie CSRF pour l'authentification web
+    await axiosClient.get('/sanctum/csrf-cookie');
+    
+    // 2. Faire le login avec l'endpoint web
+    await axiosClient.post('/login', {
+      email,
+      password,
+    });
+
+    console.log('Login successful');
+
+    // 3. Maintenant les routes API devraient fonctionner
+    // Redirection basée sur le type d'utilisateur
+    if (email.endsWith('@admin.com')) {
+      navigate('/admin/dashboard');
+    } else if (email.endsWith('@chauffeur.com')) {
+      navigate('/chauffDash');
+    } else if (email.endsWith('@technicien.com')) {
+      navigate('/technician/dashboard');
+    } else {
+      navigate('/');
     }
-  };
+
+  } catch (error) {
+    console.error('Login error:', error);
+    if (error.response?.status === 422) {
+      setErrors({ submit: 'Invalid credentials.' });
+    } else {
+      setErrors({ submit: error.response?.data?.message || 'Login failed' });
+    }
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-green-50 to-white px-4 py-8">

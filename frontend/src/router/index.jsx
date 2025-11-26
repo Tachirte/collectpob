@@ -4,7 +4,7 @@ import Register from "../pages/Register";
 import Login from "../pages/Login";
 import Layout from "../Layout/Layout";
 import AdminDash from "../pages/AdminDash";
-import ChauffDash from "../pages/ChauffDash";
+import ChauffeurDash from "../pages/ChauffeurDash"; 
 import TechDash from "../pages/TechDash";
 export const router = createBrowserRouter([
     {
@@ -37,9 +37,9 @@ export const router = createBrowserRouter([
         element: <AdminDash/>
     },
        {
-        path: '/chauffeur/dashboard',
-        element: <ChauffDash/>
-    },
+    path: "/chauffDash", // Ajouter cette route
+    element: <ChauffeurDash />,
+  },
        {
         path: '/technician/dashboard',
         element: <TechDash/>

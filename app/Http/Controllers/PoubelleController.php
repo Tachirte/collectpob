@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Poubelle;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
-
+ 
 class PoubelleController extends Controller
 {
     /**
