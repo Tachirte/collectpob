@@ -14,14 +14,12 @@ const AdminDash = () => {
     const menuItems = [
         { icon: Home, label: 'Tableau de bord', id: 'dashboard' },
         { icon: Trash2, label: 'Gérer Poubelles', id: 'poubelles' }, // ✅ Cet item doit être présent
-        { icon: Users, label: 'Gérer Utilisateurs', id: 'users' },
         { icon: Truck, label: 'Gérer Véhicules', id: 'vehicles' },
-        { icon: Calendar, label: 'Planning', id: 'schedule' },
+        { icon: Calendar, label: 'Tournée', id: 'schedule' },
          { icon: MapPin, label: 'intervention ', id: 'zones' },
-        { icon: Bell, label: 'Alertes', id: 'alerts', badge: 3 },
-        { icon: BarChart3, label: 'Statistiques', id: 'stats' },
-        { icon: FileText, label: 'Rapports', id: 'reports' },
-        { icon: Settings, label: 'Paramètres', id: 'settings' },
+        { icon: Bell, label: 'Alertes', id: 'alerts' },
+        
+       
     ];
 
     const renderContent = () => {

@@ -37,7 +37,7 @@ export const router = createBrowserRouter([
         element: <AdminDash/>
     },
        {
-        path: '/chauffeur/dashboard',
+        path: '/chauffDash',
         element: <ChauffDash/>
     },
        {
